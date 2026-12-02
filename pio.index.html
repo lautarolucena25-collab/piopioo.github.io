@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pollería PÍO PÍO | Venta Minorista y Mayorista</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fredoka', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            pioYellow: '#FFD100',
+            pioYellowDark: '#F4B400',
+            pioRed: '#E51919',
+            pioRedDark: '#B81010',
+            pioInk: '#111111',
+            pioCream: '#FFFDF5',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #FFFDF5;
+      color: #111111;
+      background-image: radial-gradient(#FFD100 1.25px, transparent 1.25px);
+      background-size: 26px 26px;
+    }
+
+    h1, h2, h3, h4, .font-cartoon {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    .comic-card {
+      border: 3px solid #111111;
+      box-shadow: 5px 5px 0px #111111;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .comic-card:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 7px 7px 0px #111111;
+    }
+
+    .comic-btn {
+      border: 3px solid #111111;
+      box-shadow: 3px 3px 0px #111111;
+      transition: all 0.12s ease;
+    }
+
+    .comic-btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0px #111111;
+    }
+
+    .comic-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px #111111;
+    }
+
+    .comic-badge {
+      border: 2.5px solid #111111;
+      box-shadow: 2px 2px 0px #111111;
+    }
+
+    .text-stroke-black {
+      -webkit-text-stroke: 1.5px #111111;
+      paint-order: stroke fill;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- BARRA SUPERIOR DE ANUNCIOS -->
+  <div class="bg-[#111111] text-white text-xs sm:text-sm py-2 px-4 border-b-2 border-[#111111]">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 font-semibold">
+        <span class="inline-block w-2.5 h-2.5 rounded-full bg-[#FFD100] animate-pulse"></span>
+        <span>VENTA MINORISTA Y MAYORISTA • CALIDAD GARANTIZADA</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="https://wa.me/5493813330961" target="_blank" rel="noopener noreferrer" class="text-[#FFD100] hover:underline font-bold flex items-center gap-1.5">
+          <span>📲 Pedidos Directos: +54 381 333-0961</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER PRINCIPAL -->
+  <header class="sticky top-0 z-40 bg-[#FFD100] border-b-4 border-[#111111] shadow-md">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <a href="#" class="flex items-center gap-3 group">
+        <!-- REEMPLAZO CON TU LOGO NUEVO -->
+        <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white border-[3px] border-[#111111] shadow-[3px_3px_0px_#111] overflow-hidden flex-shrink-0 flex items-center justify-center p-0.5">
+          <img src="TU_ENLACE_DE_IMAGEN_AQUÍ" alt="Logo Pío Pío" class="w-full h-full object-contain">
+        </div>
+        <div>
+          <span class="font-cartoon text-2xl sm:text-3xl font-bold tracking-tight text-[#111111] leading-none">
+            POLLERÍA <span class="text-[#E51919] text-stroke-black">PÍO PÍO</span>
+          </span>
+          <p class="text-xs sm:text-sm font-extrabold text-[#111111]/85 mt-0.5">
+            Frescura, Promos y Cajones Mayoristas
+          </p>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <a href="https://wa.me/5493813330961?text=Hola%20Poller%C3%ADa%20P%C3%ADo%20P%C3%ADo!%20Quisiera%20hacer%20una%20consulta." target="_blank" rel="noopener noreferrer" class="hidden lg:flex items-center gap-2 bg-white hover:bg-gray-50 text-[#111111] font-extrabold text-sm px-4 py-2.5 rounded-2xl comic-btn">
+          <span class="text-green-600 text-lg">●</span>
+          <span>+54 381 333-0961</span>
+        </a>
+
+        <button type="button" onclick="toggleCart()" class="relative flex items-center gap-2 bg-[#E51919] hover:bg-[#c91414] text-white font-cartoon font-bold text-sm sm:text-base px-4 py-2.5 rounded-2xl comic-btn cursor-pointer">
+          <span>🛒</span>
+          <span class="hidden sm:inline">Mi Pedido</span>
+          <span id="cart-badge-count" class="bg-[#FFD100] text-[#111111] font-extrabold text-xs px-2 py-0.5 rounded-full border-2 border-[#111111]">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO BANNER COMERCIAL -->
+  <section class="max-w-7xl mx-auto px-4 pt-6 pb-4 w-full">
+    <div class="bg-white rounded-3xl p-6 sm:p-8 md:p-10 comic-card relative overflow-hidden">
+      <div class="hidden lg:block absolute -right-12 -top-12 w-56 h-56 rounded-full bg-[#FFD100]/40 border-4 border-[#111111]"></div>
+      <div class="hidden lg:block absolute right-24 -bottom-16 w-40 h-40 rounded-full bg-[#E51919]/15 border-4 border-[#111111]"></div>
+
+      <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-8 space-y-4">
+          <div class="inline-flex flex-wrap items-center gap-2">
+            <span class="bg-[#FFD100] text-[#111111] font-extrabold text-xs sm:text-sm px-3.5 py-1 rounded-full comic-badge uppercase tracking-wide">
+              🔥 Precios Directos de Fábrica y Distribuidora
+            </span>
+            <span class="bg-[#E51919] text-white font-extrabold text-xs sm:text-sm px-3.5 py-1 rounded-full comic-badge uppercase tracking-wide">
+              📦 Minorista y Mayorista
+            </span>
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl font-bold text-[#111111] leading-tight">
+            El mejor pollo fresco, rebozados y cajones cerrados en <span class="text-[#E51919] underline decoration-[#FFD100] decoration-8 underline-offset-4">PÍO PÍO</span>
+          </h1>
+
+          <p class="text-gray-700 text-base sm:text-lg font-medium max-w-2xl leading-relaxed">
+            Elegí tus cortes frescos por kilo, aprovechá nuestras promos llevando 3 kilos, o pedí por cajón cerrado con descuentos especiales por cantidad. ¡Armá tu lista acá y mandanos tu pedido directo por WhatsApp!
+          </p>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+            <div class="bg-[#FFFDF5] p-3 rounded-2xl border-2 border-[#111111]">
+              <div class="text-xl mb-1">🍗</div>
+              <div class="font-bold text-xs sm:text-sm text-[#111111]">Pollo Fresco</div>
+              <div class="text-[11px] text-gray-600 font-semibold">Cortes del día</div>
+            </div>
+            <div class="bg-[#FFFDF5] p-3 rounded-2xl border-2 border-[#111111]">
+              <div class="text-xl mb-1">🍤</div>
+              <div class="font-bold text-xs sm:text-sm text-[#111111]">Rebozados</div>
+              <div class="text-[11px] text-gray-600 font-semibold">Merluza, patitas y más</div>
+            </div>
+            <div class="bg-[#FFFDF5] p-3 rounded-2xl border-2 border-[#111111]">
+              <div class="text-xl mb-1">🥚</div>
+              <div class="font-bold text-xs sm:text-sm text-[#111111]">Huevos N° 1, 2 y 3</div>
+              <div class="text-[11px] text-gray-600 font-semibold">Por bandeja o cajón</div>
+            </div>
+            <div class="bg-[#FFFDF5] p-3 rounded-2xl border-2 border-[#111111]">
+              <div class="text-xl mb-1">📦</div>
+              <div class="font-bold text-xs sm:text-sm text-[#111111]">Cajones Cerrados</div>
+              <div class="text-[11px] text-gray-600 font-semibold">Precio por 2 o más</div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a href="#catalogo" class="bg-[#FFD100] hover:bg-[#f5c700] text-[#111111] font-cartoon font-bold text-base sm:text-lg px-6 py-3 rounded-2xl comic-btn">
+              👇 Ver Lista de Precios
+            </a>
+            <a href="https://wa.me/5493813330961?text=Hola%20Poller%C3%ADa%20P%C3%ADo%20P%C3%ADo!%20Quiero%20hacer%20un%20pedido." target="_blank" rel="noopener noreferrer" class="bg-[#25D366] hover:bg-[#20bd5a] text-[#111111] font-cartoon font-bold text-base sm:text-lg px-6 py-3 rounded-2xl comic-btn flex items-center gap-2">
+              <span>📲 WhatsApp: 381 333-0961</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 flex flex-col items-center justify-center">
+          <!-- REEMPLAZO CON TU LOGO NUEVO EN TAMAÑO GRANDE -->
+          <div class="w-56 h-56 sm:w-64 sm:h-64 rounded-full bg-white border-4 border-[#111111] shadow-[8px_8px_0px_#111111] p-2 flex items-center justify-center relative">
+            <img src="TU_ENLACE_DE_IMAGEN_AQUÍ" alt="Gran Logo Pío Pío" class="w-full h-full object-contain">
+            <div class="absolute -bottom-3 bg-[#FFD100] text-[#111111] font-cartoon font-bold text-xs sm:text-sm px-4 py-1 rounded-full comic-badge">
+              👍 ¡Calidad 100% Aprobada!
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUSCADOR Y FILTROS -->
+  <section id="catalogo" class="max-w-7xl mx-auto px-4 pt-6 pb-2 w-full">
+    <div class="bg-[#FFD100] rounded-3xl p-4 sm:p-6 comic-card">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-[#111111]">📋 Nuestro Catálogo</h2>
+          <p class="text-xs sm:text-sm font-bold text-[#111111]/80">
+            Agregá productos por kilo o aprovechá las promos de 3 kg y envialo por WhatsApp.
+          </p>
+        </div>
+
+        <div class="relative w-full md:w-80">
+          <input type="text" id="search-input" oninput="renderCatalog()" placeholder="Buscar producto..." class="w-full bg-white text-[#111111] placeholder-gray-500 font-semibold text-sm pl-4 pr-4 py-3 rounded-2xl border-[3px] border-[#111111] shadow-[3px_3px_0px_#111] focus:outline-none focus:ring-2 focus:ring-[#E51919]">
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="category-tabs">
+        <button type="button" onclick="setCategory('todos')" data-cat="todos" class="cat-tab whitespace-nowrap px-4 py-2.5 rounded-2xl font-cartoon font-bold text-sm border-2 border-[#111111] cursor-pointer transition bg-[#111111] text-[#FFD100]">⭐ Todos</button>
+        <button type="button" onclick="setCategory('pollo-fresco')" data-cat="pollo-fresco" class="cat-tab whitespace-nowrap px-4 py-2.5 rounded-2xl font-cartoon font-bold text-sm border-2 border-[#111111] cursor-pointer transition bg-white text-[#111111]">🍗 Pollo Fresco y Promos</button>
+        <button type="button" onclick="setCategory('rebozados')" data-cat="rebozados" class="cat-tab whitespace-nowrap px-4 py-2.5 rounded-2xl font-cartoon font-bold text-sm border-2 border-[#111111] cursor-pointer transition bg-white text-[#111111]">🍤 Rebozados y Congelados</button>
+        <button type="button" onclick="setCategory('huevos-pan')" data-cat="huevos-pan" class="cat-tab whitespace-nowrap px-4 py-2.5 rounded-2xl font-cartoon font-bold text-sm border-2 border-[#111111] cursor-pointer transition bg-white text-[#111111]">🥚 Huevos y Pan Rallado</button>
+        <button type="button" onclick="setCategory('mayorista')" data-cat="mayorista" class="cat-tab whitespace-nowrap px-4 py-2.5 rounded-2xl font-cartoon font-bold text-sm border-2 border-[#111111] cursor-pointer transition bg-white text-[#111111]">📦 Cajones Mayoristas</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- GRILLA DE PRODUCTOS -->
+  <main class="max-w-7xl mx-auto px-4 py-6 flex-grow w-full">
+    <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+  </main>
+
+  <!-- MODAL DE PEDIDO -->
+  <div id="cart-modal" class="fixed inset-0 z-50 bg-black/60 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 comic-card space-y-4">
+      <div class="flex items-center justify-between border-b-2 border-[#111111] pb-3">
+        <h3 class="text-2xl font-bold text-[#111111]">🛒 Tu Pedido</h3>
+        <button type="button" onclick="toggleCart()" class="font-bold text-lg px-2 py-1 cursor-pointer">✕</button>
+      </div>
+      <div id="cart-items" class="space-y-2 max-h-60 overflow-y-auto text-sm"></div>
+      <div class="flex items-center justify-between font-extrabold text-lg border-t-2 border-[#111111] pt-3">
+        <span>Total estimado:</span>
+        <span id="cart-total">$0</span>
+      </div>
+      <div class="flex gap-2">
+        <button type="button" onclick="clearCart()" class="px-4 py-2.5 rounded-xl border-2 border-[#111111] font-bold text-xs cursor-pointer">Vaciar</button>
+        <a id="whatsapp-order-btn" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 text-center bg-[#25D366] text-[#111111] font-cartoon font-bold py-2.5 rounded-xl comic-btn">
+          📲 Enviar por WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PRODUCTS = [
+      {
+        id: 1,
+        name: 'Carcasa de Pollo',
+        cat: 'pollo-fresco',
+        tag: 'OFERTA DEL DÍA',
+        highlight: true,
+        price: 999,
+        unit: 'x kg',
+        emoji: '🔥'
+      },
+      {
+        id: 2,
+        name: 'Pollo Entero San Andrés',
+        cat: 'pollo-fresco',
+        tag: 'FRESCO',
+        price: 6000,
+        unit: 'x kg',
+        emoji: '🍗'
+      },
+      {
+        id: 3,
+        name: 'Pollo Entero Óptimo',
+        cat: 'pollo-fresco',
+        tag: 'FRESCO',
+        price: 5500,
+        unit: 'x kg',
+        emoji: '🍗'
+      },
+      {
+        id: 4,
+        name: 'Pechugas San Andrés',
+        cat: 'pollo-fresco',
+        tag: 'FRESCO',
+        price: 9900,
+        unit: 'x kg',
+        emoji: '🥩'
+      },
+      {
+        id: 5,
+        name: 'Pata Muslo San Andrés',
+        cat: 'pollo-fresco',
+        tag: 'PROMO 3 KG',
+        price: 5400,
+        unit: 'x kg',
+        promoLabel: '3 kg x $14.500',
+        promoPrice: 14500,
+        emoji: '🍖'
+      },
+      {
+        id: 6,
+        name: 'Trocito San Andrés',
+        cat: 'pollo-fresco',
+        tag: 'PROMO 3 KG',
+        price: 5400,
+        unit: 'x kg',
+        promoLabel: '3 kg x $14.500',
+        promoPrice: 14500,
+        emoji: '🥘'
+      },
+      {
+        id: 7,
+        name: 'Alita de Pollo San Andrés',
+        cat: 'pollo-fresco',
+        tag: 'PROMO 3 KG',
+        price: 4400,
+        unit: 'x kg',
+        promoLabel: '3 kg x $11.999',
+        promoPrice: 11999,
+        emoji: '🍗'
+      },
+      {
+        id: 8,
+        name: 'Menudo de Pollo',
+        cat: 'pollo-fresco',
+        tag: 'FRESCO',
+        price: 1800,
+        unit: 'x kg',
+        emoji: '🍲'
+      },
+      {
+        id: 9,
+        name: 'Filet de Merluza Rebozado',
+        cat: 'rebozados',
+        tag: 'CONGELADO',
+        price: 6200,
+        unit: 'x kg',
+        emoji: '🍤'
+      },
+      {
+        id: 10,
+        name: 'Patitas de Pollo',
+        cat: 'rebozados',
+        tag: 'REBOZADO',
+        price: 4800,
+        unit: 'x kg',
+        emoji: '🐔'
+      },
+      {
+        id: 11,
+        name: 'Maple de Huevos (30 u.)',
+        cat: 'huevos-pan',
+        tag: 'FRESCO',
+        price: 5900,
+        unit: 'c/u',
+        emoji: '🥚'
+      },
+      {
+        id: 12,
+        name: 'Pan Rallado Especial',
+        cat: 'huevos-pan',
+        tag: 'ALMACÉN',
+        price: 1800,
+        unit: 'x kg',
+        emoji: '🍞'
+      },
+      {
+        id: 13,
+        name: 'Cajón Pollo Cerrado',
+        cat: 'mayorista',
+        tag: 'MAYORISTA',
+        price: 58000,
+        unit: 'cajón',
+        emoji: '📦'
+      }
+    ];
+
+    let activeCat = 'todos';
+    let cart = [];
+
+    function setCategory(cat) {
+      activeCat = cat;
+      document.querySelectorAll('.cat-tab').forEach(btn => {
+        const isSelected = btn.dataset.cat === cat;
+        btn.className = `cat-tab whitespace-nowrap px-4 py-2.5 rounded-2xl font-cartoon font-bold text-sm border-2 border-[#111111] cursor-pointer transition ${
+          isSelected ? 'bg-[#111111] text-[#FFD100]' : 'bg-white text-[#111111]'
+        }`;
+      });
+      renderCatalog();
+    }
+
+    function renderCatalog() {
+      const q = (document.getElementById('search-input').value || '').toLowerCase().trim();
+      const grid = document.getElementById('products-grid');
+      const filtered = PRODUCTS.filter(p => {
+        const matchesCat = activeCat === 'todos' || p.cat === activeCat;
+        const matchesQuery = !q || p.name.toLowerCase().includes(q) || p.tag.toLowerCase().includes(q) || (p.promoLabel && p.promoLabel.toLowerCase().includes(q));
+        return matchesCat && matchesQuery;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full bg-white rounded-3xl p-8 text-center comic-card font-bold">No encontramos productos con ese filtro.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const badgeBg = p.highlight ? 'bg-[#E51919] text-white' : 'bg-[#FFD100] text-[#111111]';
+        const promoBox = p.promoLabel ? `
+          <div class="mt-2 bg-[#FFFDF5] border-2 border-[#111111] rounded-xl p-2 flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold text-[#E51919]">🔥 ${p.promoLabel}</span>
+            <button type="button" onclick="addPromoToCart(${p.id})" class="bg-[#E51919] hover:bg-[#c91414] text-white font-extrabold text-[11px] px-2.5 py-1 rounded-lg border-2 border-[#111111] cursor-pointer">
+              + Promo 3kg
+            </button>
+          </div>
+        ` : '';
+
+        return `
+          <article class="bg-white rounded-3xl p-4 flex flex-col justify-between comic-card ${p.highlight ? 'ring-4 ring-[#E51919]' : ''}">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border-2 border-[#111111] ${badgeBg}">${p.tag}</span>
+                <span class="text-xs font-bold text-gray-500">${p.unit}</span>
+              </div>
+              <div class="bg-[#FFFDF5] rounded-2xl border-2 border-[#111111] h-28 flex items-center justify-center text-5xl mb-3">${p.emoji}</div>
+              <h3 class="font-bold text-lg text-[#111111] leading-snug">${p.name}</h3>
+              ${promoBox}
+            </div>
+            <div class="flex items-center justify-between mt-4 pt-3 border-t-2 border-dashed border-gray-200">
+              <div>
+                <span class="font-cartoon text-xl font-bold text-[#E51919]">$${p.price.toLocaleString('es-AR')}</span>
+                <span class="text-xs font-bold text-gray-500"> ${p.unit}</span>
+              </div>
+              <button type="button" onclick="addToCart(${p.id})" class="bg-[#FFD100] hover:bg-[#f5c700] text-[#111111] font-extrabold text-xs px-3.5 py-2 rounded-xl comic-btn cursor-pointer">
+                + 1 kg
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function addToCart(id) {
+      const prod = PRODUCTS.find(x => x.id === id);
+      if (!prod) return;
+      const key = `unit-${id}`;
+      const existing = cart.find(x => x.key === key);
+      if (existing) existing.qty += 1;
+      else cart.push({ key, name: `${prod.name} (${prod.unit})`, price: prod.price, qty: 1 });
+      updateCartUI();
+    }
+
+    function addPromoToCart(id) {
+      const prod = PRODUCTS.find(x => x.id === id);
+      if (!prod || !prod.promoPrice) return;
+      const key = `promo-${id}`;
+      const existing = cart.find(x => x.key === key);
+      if (existing) existing.qty += 1;
+      else cart.push({ key, name: `Promo 3kg ${prod.name}`, price: prod.promoPrice, qty: 1 });
+      updateCartUI();
+    }
+
+    function clearCart() {
+      cart = [];
+      updateCartUI();
+    }
+
+    function toggleCart() {
+      const modal = document.getElementById('cart-modal');
+      modal.classList.toggle('hidden');
+      modal.classList.toggle('flex');
+    }
+
+    function updateCartUI() {
+      const count = cart.reduce((acc, item) => acc + item.qty, 0);
+      const total = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
+      document.getElementById('cart-badge-count').textContent = count;
+      document.getElementById('cart-total').textContent = `$${total.toLocaleString('es-AR')}`;
+
+      const list = document.getElementById('cart-items');
+      if (!cart.length) {
+        list.innerHTML = `<p class="text-gray-500 font-semibold">Todavía no agregaste productos.</p>`;
+      } else {
+        list.innerHTML = cart.map(item => `
+          <div class="flex items-center justify-between bg-[#FFFDF5] p-2.5 rounded-xl border border-[#111111]">
+            <span class="font-bold">${item.qty}x ${item.name}</span>
+            <span class="font-extrabold">$${(item.price * item.qty).toLocaleString('es-AR')}</span>
+          </div>
+        `).join('');
+      }
+
+      const lines = cart.map(i => `• ${i.qty}x ${i.name} ($${(i.price * i.qty).toLocaleString('es-AR')})`).join('%0A');
+      const msg = cart.length
+        ? `Hola%20Poller%C3%ADa%20P%C3%ADo%20P%C3%ADo!%20Quiero%20pedir:%0A${lines}%0ATotal:%20$${total.toLocaleString('es-AR')}`
+        : `Hola%20Poller%C3%ADa%20P%C3%ADo%20P%C3%ADo!%20Quiero%20hacer%20un%20pedido.`;
+      document.getElementById('whatsapp-order-btn').href = `https://wa.me/5493813330961?text=${msg}`;
+    }
+
+    renderCatalog();
+    updateCartUI();
+  </script>
+</body>
+</html>
